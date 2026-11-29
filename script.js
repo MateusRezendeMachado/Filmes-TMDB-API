@@ -1,16 +1,16 @@
 // CONFIGURAÇÕES API TMDB
-const urlBaseFilmes = "https://api.themoviedb.org/3/movie/popular?language=pt-BR";
-const urlBaseBusca = "https://api.themoviedb.org/3/search/movie?language=pt-BR";
-const urlGeneros = "https://api.themoviedb.org/3/genre/movie/list?language=pt-BR";
+// As chamadas passam pela Netlify Function (netlify/functions/tmdb.js),
+// que guarda o token no servidor. Nenhum token fica no front-end.
+const urlProxy = "/.netlify/functions/tmdb";
+const urlBaseFilmes = `${urlProxy}?rota=movie/popular`;
+const urlBaseBusca = `${urlProxy}?rota=search/movie`;
+const urlGeneros = `${urlProxy}?rota=genre/movie/list`;
 const urlImagem = "https://image.tmdb.org/t/p/w500";
-
-const token = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI5MDNmMGNiNDUzNjhhOTc1MTEzNTYyNDExMDYxODg3ZCIsIm5iZiI6MTc3NDYyNTMwOC44MzcsInN1YiI6IjY5YzZhMjFjNTZlMDA4YTlmMWM2MzE3OSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.7nvtoHnmdXm9SIZ5HqFp6D9A57fKVPQ1nfioXz4jAPE";
 
 const options = {
     method: "GET",
     headers: {
-        accept: "application/json",
-        Authorization: `Bearer ${token}`
+        accept: "application/json"
     }
 };
 
@@ -169,7 +169,7 @@ async function carregarFilmes(pagina = 1) {
         catalogoDiv.innerHTML = `
       <p style="text-align: center; padding: 2rem;">
         ❌ ${erro.message}<br>
-        Verifique sua conexão ou token da API.
+        Verifique sua conexão e tente novamente.
       </p>
     `;
     }
